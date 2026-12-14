@@ -1,6 +1,8 @@
 # Qwen4 on a Mac mini M1 with 16 GB
 
-Run **Qwen4-35B-A3B 4-bit** on your Mac with NVSpool. Chat in your browser, use the terminal with thinking on or off, or connect an app to the local chat API.
+Run **Qwen4-35B-A3B 4-bit** on a Mac with **16 GB of RAM**. **NVSpool streams model weights from the SSD** as it needs them, so the 31 GB model does not have to fit in RAM.
+
+Chat in your browser, use the terminal with thinking on or off, or connect an app to the local chat API.
 
 ## How fast was it?
 
@@ -22,8 +24,8 @@ Qwen4 has parts called experts. For each new token, `exact` uses all the experts
 You need an Apple Silicon Mac, about **35 GB of free disk space**, and an internet connection for setup. We tested on macOS 15.8.2. The first install downloads about **31 GB** of model files. A Hugging Face account is optional for this public checkpoint.
 
 ```bash
-git clone https://github.com/L3PS3/qwen4-nvspool-m1.git
-cd qwen4-nvspool-m1
+git clone https://github.com/L3PS3/qwen4-nvspool-m1-16gb.git
+cd qwen4-nvspool-m1-16gb
 bash scripts/install.sh
 bash scripts/start-server.sh
 ```
