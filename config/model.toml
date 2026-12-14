@@ -1,0 +1,9 @@
+# Exact checkpoint and NVSpool settings used for the M1 16 GB test.
+model_id = "mlx-community/Qwen4-35B-A3B-4bit-text"
+revision = "a273992c21ffb7ce7fdfd67c360a6497d5bb364f"
+profile = "qwen4-35b:top4"
+storage = "shared"
+cap = 35
+context = 8192
+index_sha256 = "189aef351de2337359ca5f46db86de309162ced960caa1d306a557ce14d20ac2"
+shard_sizes = [4840536296, 5040107375, 5309039490, 5269865294, 5266925558, 5249237216, 286064946]
