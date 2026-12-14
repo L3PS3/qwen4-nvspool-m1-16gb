@@ -8,16 +8,9 @@ Chat in your browser, use the terminal with thinking on or off, or connect an ap
 
 On a **Mac mini M1 with 16 GB of RAM**, `top4` generated **8.2–8.8 tokens per second** across ten everyday chat replies. In a separate chat session, one short reply ran at **7.3 tokens per second**. NVSpool's process peaked at **5.08 GB** in that second session.
 
-For a longer request, each run read **2,741 input tokens** and generated **128 output tokens**:
+A token is a small piece of text. These speeds measure how fast text appeared once generation started.
 
-| Mode | Time to process the prompt | Tokens generated per second |
-| --- | ---: | ---: |
-| `exact` | 25.1–25.5 seconds | **4.4–4.6** |
-| `top4` | 24.8 seconds | **6.3** |
-
-A token is a small piece of text. The speed in the last column starts when the model is generating the answer. The time it takes to read your prompt is shown separately.
-
-Qwen4 has parts called experts. For each new token, `exact` uses all the experts the model selects. `top4` uses its four highest-ranked picks. This package starts in `top4` mode. We measured speed in these runs and did not compare answer quality.
+Qwen4 has parts called experts. For each new token, `exact` uses all the experts the model selects. `top4` uses its four highest-ranked picks. We tried both modes on this Mac. This package starts in `top4` mode. The chat speeds above are from `top4`. We did not compare answer quality.
 
 ## Install
 
@@ -75,7 +68,7 @@ The script repeats a fixed prompt in `top4` mode with thinking off. The JSON lis
 ### Test and install details
 
 - Tested on a Mac mini M1 (Macmini9,1), 16 GB, macOS 15.8.2 (24H232). NVSpool 0.1.1 and MLX 0.32.5 ran on Metal. The [checkpoint and test settings](config/model.toml) and [Python dependency versions](requirements.lock.txt) are pinned.
-- The longer-input runs used shared checkpoint storage, 35 experts per layer, path C, and no prompt reuse. The chat used `top4`. In the second chat session, the context setting allowed up to 8,192 tokens. See the [original measurements in NVSpool issue #20](https://github.com/jhdcho/nvspool/issues/20).
+- The chat used `top4`. In the second chat session, the context setting allowed up to 8,192 tokens. See the [original measurements in NVSpool issue #20](https://github.com/jhdcho/nvspool/issues/20).
 - The 5.08 GB peak measures NVSpool's process. Overall memory pressure and swap were not measured in that chat session. The figures come from short runs on one machine.
 - The installer uses `uv` to set up Python 3.13.17 and a local `.venv`. Model files and the NVSpool index live under `~/.cache/q4-nvspool/` by default. Local verification reused the existing model files.
 
