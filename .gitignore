@@ -1,0 +1,10 @@
+.venv/
+.uv-cache/
+.cache/
+models/
+benchmark-results/
+*.log
+__pycache__/
+*.py[cod]
+.DS_Store
+/work/
